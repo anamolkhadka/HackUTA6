@@ -78,13 +78,13 @@ function Home({ search, setSearch, companies, addCompany, deleteCompany, loading
     };
 
     return(
-        <div>
+        <div className="home-content">
             {loading ? (
                 <Spinner animation="border" role="status">
                   <span className="visually-hidden">Loading...</span>
                 </Spinner>
             ) : (
-                <Table striped bordered hover variant="dark">
+                <Table striped bordered hover className="home-table">
                     <thead>
                         <tr>
                             <th>#</th>

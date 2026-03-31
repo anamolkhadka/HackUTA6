@@ -1,19 +1,22 @@
 /* NavScroll.css */
 .navbar-custom {
-    background-color: #121212 !important; /* Dark background */
+    background: linear-gradient(90deg, #0b2a5b 0%, #123c84 50%, #1e4ea8 100%) !important;
+    border-bottom: 1px solid rgba(166, 193, 255, 0.25);
+    box-shadow: 0 8px 24px rgba(10, 28, 61, 0.35);
 }
 
 .navbar-items {
-    color: #fff !important; /* Ensure the text is white */
+    color: #f1f7ff !important;
 }
 
 /* Override Nav.Link to ensure white text */
 .navbar-items .nav-link {
-    color: #fff !important;
+    color: #d7e7ff !important;
+    transition: color 0.2s ease;
 }
 
 .navbar-items .nav-link:hover {
-    color: #ccc !important; /* Lighter color on hover */
+    color: #ffffff !important;
 }
 
 /* Single class for search box container */
@@ -52,6 +55,17 @@
 
 /* You can also add hover effects */
 .navbar-toggler:hover {
-    background-color: #333 !important; /* Darker background on hover */
-    border-color: #ccc !important;     /* Lighter border on hover */
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: #d0e2ff !important;
+}
+
+.search-box .btn {
+    background-color: #3a76dc !important;
+    border-color: #3a76dc !important;
+    color: #fff !important;
+}
+
+.search-box .btn:hover {
+    background-color: #2e63bb !important;
+    border-color: #2e63bb !important;
 }
