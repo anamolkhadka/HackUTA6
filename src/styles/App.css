@@ -1,14 +1,61 @@
+.App {
+    min-height: 100vh;
+    background-color: #050c1a;
+    padding: 0 16px 40px;
+}
+
 .custom {
-    background-color: #2c2c2c !important; /* Dark background */
-    color: #fff !important; /* Ensure the text is white */
+    background-color: #0d1a2e !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #1e3a5f !important;
+    border-radius: 12px;
 }
 
 /* Custom Tab Styles */
 .custom-tabs .nav-link {
-    color: #000 !important; /* Black text for inactive tabs */
+    color: #64748b !important;
+    font-weight: 500;
+    border-radius: 8px 8px 0 0 !important;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .custom-tabs .nav-link:hover {
-    background-color: #2c2c2c !important; /* Dark background */
-    color: #fff !important; /* White text on hover */
+    background-color: #0d1f3d !important;
+    color: #60a5fa !important;
+}
+
+.custom-tabs .nav-link.active {
+    background-color: #0d1a2e !important;
+    color: #60a5fa !important;
+    border-color: #1e3a5f #1e3a5f transparent !important;
+}
+
+/* Watchlist table wrapper */
+.table-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #1e3a5f;
+    margin-top: 24px;
+    box-shadow: 0 4px 24px rgba(59, 130, 246, 0.08);
+}
+
+.page-header {
+    padding: 32px 0 16px;
+    border-bottom: 1px solid #1e3a5f;
+    margin-bottom: 24px;
+}
+
+.page-header h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin: 4px 0 0;
 }

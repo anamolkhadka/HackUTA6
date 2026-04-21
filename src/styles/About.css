@@ -1,22 +1,53 @@
 .about-container {
-    background-color: #1c1c1c;
-    color: #fff;
-    padding: 30px;
-    border-radius: 8px;
+    background: linear-gradient(160deg, #0d1526 0%, #0a1628 100%);
+    color: #e2e8f0;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #1e3a5f;
+    max-width: 860px;
+    margin: 40px auto;
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
 }
 
-.about-container h1, 
 .about-container h2 {
-    color: #f0f0f0;
+    color: #60a5fa;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1e3a5f;
+}
+
+.about-container h2:first-child {
+    margin-top: 0;
 }
 
 .about-container ul {
-    list-style-type: disc;
-    padding-left: 20px;
+    list-style-type: none;
+    padding-left: 0;
 }
 
-.about-container p, 
-.about-container li {
-    color: #d9d9d9;
+.about-container ul li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    color: #cbd5e1;
 }
-  
+
+.about-container ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+.about-container p,
+.about-container li {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.about-container strong {
+    color: #93c5fd;
+}

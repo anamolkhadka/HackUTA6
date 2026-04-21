@@ -1,57 +1,92 @@
 /* NavScroll.css */
 .navbar-custom {
-    background-color: #121212 !important; /* Dark background */
+    background: linear-gradient(135deg, #0d1526 0%, #0f1f3d 100%) !important;
+    border-bottom: 1px solid #1e3a5f !important;
+    box-shadow: 0 2px 20px rgba(59, 130, 246, 0.15) !important;
+}
+
+.navbar-brand-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
 }
 
 .navbar-items {
-    color: #fff !important; /* Ensure the text is white */
+    color: #e2e8f0 !important;
 }
 
-/* Override Nav.Link to ensure white text */
 .navbar-items .nav-link {
-    color: #fff !important;
+    color: #94a3b8 !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
 }
 
 .navbar-items .nav-link:hover {
-    color: #ccc !important; /* Lighter color on hover */
+    color: #60a5fa !important;
 }
 
-/* Single class for search box container */
 .search-box {
     display: flex;
-    flex-wrap: wrap;          /* Allow the input and button to wrap */
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    width: 100%;              /* Ensure the container takes the full width */
+    width: 100%;
 }
 
-/* Search input styling */
 .search-box .form-control {
-    flex-grow: 1;             /* Make the input take available space */
-    flex-shrink: 1;           /* Allow it to shrink on smaller screens */
-    max-width: 400px;         /* Limit the maximum width to 400px */
-    width: 100%;              /* Take full width on small screens */
+    flex-grow: 1;
+    flex-shrink: 1;
+    max-width: 400px;
+    width: 100%;
+    background-color: #0d1f3d !important;
+    border: 1px solid #1e3a5f !important;
+    color: #e2e8f0 !important;
+    border-radius: 8px;
 }
 
-/* Search button styling */
-.search-box button {
-    flex-shrink: 0;             /* Prevent the button from shrinking */
-    width: auto;                /* Keep the button at its natural width */
-    margin-left: 10px;          /* Add spacing between input and button */
-    height: 100%;               /* Ensure the button matches the input's height */
+.search-box .form-control::placeholder {
+    color: #64748b !important;
 }
 
-/* Customize the Navbar Toggle button */
+.search-box .form-control:focus {
+    background-color: #0d1f3d !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+    color: #e2e8f0 !important;
+}
+
+.btn-blue {
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+    border: none !important;
+    color: #fff !important;
+    font-weight: 600;
+    border-radius: 8px !important;
+    padding: 6px 18px !important;
+    transition: opacity 0.2s ease, transform 0.1s ease !important;
+}
+
+.btn-blue:hover {
+    opacity: 0.9 !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-blue:active {
+    transform: translateY(0) !important;
+}
+
 .navbar-toggler {
-    border-color: #fff !important;  /* White border for better visibility */
+    border-color: #1e3a5f !important;
 }
 
 .navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;  /* White icon for the toggle button */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%2360a5fa' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
 }
 
-/* You can also add hover effects */
 .navbar-toggler:hover {
-    background-color: #333 !important; /* Darker background on hover */
-    border-color: #ccc !important;     /* Lighter border on hover */
+    background-color: #1e3a5f !important;
+    border-color: #3b82f6 !important;
 }

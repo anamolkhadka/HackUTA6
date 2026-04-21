@@ -22,7 +22,7 @@ function NavScroll({setSearch}){
     return(
         <Navbar expand="lg" className='bg-body-teritiary navbar-custom' >
             <Container>
-                    <Navbar.Brand className='navbar-items' style={{fontSize:'2.0rem', fontWeight: 'bold' }}>Stock Analyzer</Navbar.Brand>
+                    <Navbar.Brand className='navbar-brand-title'>Stock Analyzer</Navbar.Brand>
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav">
                         <Nav className="me-auto navbar-items">
@@ -41,7 +41,7 @@ function NavScroll({setSearch}){
                                 onChange={(e) => setQuery(e.target.value)}  // Update the query state
                                 required
                             />
-                            <Button variant='dark' type='submit'>Search</Button>
+                            <Button className='btn-blue' type='submit'>Search</Button>
                         </Form>
 
                     </Navbar.Collapse>

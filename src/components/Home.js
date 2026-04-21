@@ -4,7 +4,9 @@ import axios from "axios";
 import Table from "react-bootstrap/Table";
 import Modal from "react-bootstrap/Modal";
 import { useNavigate } from "react-router-dom";
-import Spinner from 'react-bootstrap/Spinner';  // Import spinner for loading indicator
+import Spinner from 'react-bootstrap/Spinner';
+import '../styles/NavScroll.css';
+import '../styles/App.css';
 
 const API_URL = "https://api.polygon.io/v3/reference/tickers"
 //const API_KEY = "19T3x8ImOxdXlhCqArDPanS2IIlSBDrG"
@@ -79,12 +81,17 @@ function Home({ search, setSearch, companies, addCompany, deleteCompany, loading
 
     return(
         <div>
+            <div className="page-header">
+                <h4>Your Portfolio</h4>
+                <h1>Stock Watchlist</h1>
+            </div>
             {loading ? (
-                <Spinner animation="border" role="status">
+                <Spinner animation="border" role="status" style={{ color: '#3b82f6' }}>
                   <span className="visually-hidden">Loading...</span>
                 </Spinner>
             ) : (
-                <Table striped bordered hover variant="dark">
+                <div className="table-wrapper">
+                <Table striped bordered hover variant="dark" style={{ marginBottom: 0 }}>
                     <thead>
                         <tr>
                             <th>#</th>
@@ -116,11 +123,11 @@ function Home({ search, setSearch, companies, addCompany, deleteCompany, loading
                                         : 'N/A'}
                                     </td>
                                     <td>
-                                        <Button variant="dark" onClick={ () => handleViewCompany(company.ticker)}>View</Button>
+                                        <Button className="btn-blue" onClick={ () => handleViewCompany(company.ticker)}>View</Button>
                                     </td>
                                     <td>
-                                        <Button variant="dark" onClick={ () => deleteCompany(company.ticker)}>
-                                            Remove 
+                                        <Button variant="outline-danger" size="sm" onClick={ () => deleteCompany(company.ticker)}>
+                                            Remove
                                         </Button>
                                     </td>
                                 </tr>
@@ -133,38 +140,36 @@ function Home({ search, setSearch, companies, addCompany, deleteCompany, loading
                         
                     </tbody>
                 </Table>
+                </div>
             )}
 
             {/* Modal to display search result or error */}
-            <Modal show={showModal} onHide={handleClose}>
-                <Modal.Header closeButton>
-                    <Modal.Title>{error ? "Error" : "Company Found"}</Modal.Title>
+            <Modal show={showModal} onHide={handleClose} contentClassName="modal-blue">
+                <Modal.Header closeButton style={{ background: '#0d1526', borderColor: '#1e3a5f', color: '#e2e8f0' }}>
+                    <Modal.Title style={{ color: error ? '#f87171' : '#60a5fa' }}>
+                        {error ? "Ticker Not Found" : "Stock Found"}
+                    </Modal.Title>
                 </Modal.Header>
 
-                <Modal.Body>
+                <Modal.Body style={{ background: '#0d1a2e', color: '#cbd5e1' }}>
                     {error ? (
-                        <p>{error}</p>
+                        <p style={{ color: '#f87171' }}>{error}</p>
                     ) : (
                         companyDetails && (
                             <div>
-                                <p>Company: {companyDetails.name}</p>
-                                <p>Ticker: {companyDetails.ticker}</p>
-                                <p>Market: {companyDetails.market || "N/A"}</p>
-                                {/* Add other details if needed */}
+                                <p><span style={{ color: '#94a3b8' }}>Company:</span> <strong style={{ color: '#e2e8f0' }}>{companyDetails.name}</strong></p>
+                                <p><span style={{ color: '#94a3b8' }}>Ticker:</span> <strong style={{ color: '#60a5fa' }}>{companyDetails.ticker}</strong></p>
+                                <p><span style={{ color: '#94a3b8' }}>Market:</span> {companyDetails.market || "N/A"}</p>
                             </div>
                         )
                     )}
                 </Modal.Body>
 
-                <Modal.Footer>
+                <Modal.Footer style={{ background: '#0d1526', borderColor: '#1e3a5f' }}>
                     {error ? (
-                        <Button variant="secondary" onClick={handleClose}>
-                        Close
-                        </Button>
+                        <Button variant="outline-secondary" onClick={handleClose}>Close</Button>
                     ) : (
-                        <Button variant="dark" onClick={handleAddCompany}>
-                        Add to List
-                        </Button>
+                        <Button className="btn-blue" onClick={handleAddCompany}>Add to Watchlist</Button>
                     )}
                 </Modal.Footer>
             </Modal>
